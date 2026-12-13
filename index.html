@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ceb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pangutana - Para kang Yams</title>
+<meta name="claude:search" content="An interactive Cebuano love letter. A sealed envelope opens, the letter is handwritten line by line one stanza at a time while the sky changes from sunset to a starry night, and it ends with a yes-or-no question. Similar to a digital proposal letter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; --wax:#c2185b; --paper:#fff8ef; --ink:#4a2c3a; --fs:clamp(20px,5.2vw,24px); --lh:calc(var(--fs) * 1.4); box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  * { box-sizing:border-box; }
+  html, body { min-height:100%; margin:0; }
+  body { font-family:Caveat,"Segoe Script","Bradley Hand",cursive; color:var(--ink); display:flex; min-height:100dvh; padding:18px; overflow-x:hidden; overflow-y:auto; }
+  .sky { position:fixed; inset:0; opacity:0; transition:opacity 2.5s ease; z-index:0; }
+  .sky.on { opacity:1; }
+  #s0 { background:linear-gradient(180deg,#ffc9da,#fff1e6); }
+  #s1 { background:linear-gradient(180deg,#8d5a97,#f2a1a8 70%,#ffd9b8); }
+  #s2 { background:linear-gradient(180deg,#140c2b,#3a2257 75%,#6b3a6e); }
+  .stars span { position:absolute; width:3px; height:3px; border-radius:50%; background:#fff; animation:kinang 3s ease-in-out infinite; }
+  @keyframes kinang { 50% { opacity:.2; } }
+  .moon { position:absolute; top:9%; right:12%; width:64px; height:64px; border-radius:50%; background:#fff6d6; box-shadow:0 0 40px 12px rgba(255,240,180,.45); }
+  .float { position:fixed; bottom:-30px; z-index:1; pointer-events:none; animation:tungas linear forwards; }
+  @keyframes tungas { to { transform:translateY(-110vh) rotate(25deg); opacity:0; } }
+
+  .wrap { position:relative; z-index:2; width:100%; max-width:430px; margin:auto; }
+  .hide { display:none !important; }
+
+  /* envelope */
+  .env { position:relative; width:100%; aspect-ratio:3/2; background:#f3c4a8; border-radius:6px; box-shadow:0 20px 40px rgba(60,20,50,.35); cursor:pointer; transition:transform .9s ease, opacity .9s ease; animation:langoy 3.5s ease-in-out infinite; }
+  @keyframes langoy { 50% { transform:translateY(-8px); } }
+  .env::before { content:""; position:absolute; inset:0; background:linear-gradient(135deg,#f9d9c4 50%,transparent 50%) , linear-gradient(225deg,#f6cdb4 50%,transparent 50%); border-radius:6px; }
+  .flap { position:absolute; left:0; right:0; top:0; height:58%; background:#e9a98c; clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .8s ease; z-index:3; }
+  .env.open .flap { transform:rotateX(180deg); }
+  .env.open { transform:translateY(60px) scale(.92); opacity:0; animation:none; }
+  .seal { position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:50%; background:var(--wax); color:#fff; display:grid; place-items:center; font-size:28px; z-index:4; box-shadow:0 4px 10px rgba(0,0,0,.3); border:0; padding:0; cursor:pointer; }
+  .to { position:absolute; bottom:12%; left:0; right:0; text-align:center; font-size:30px; font-weight:700; z-index:2; }
+  .from { position:absolute; bottom:4%; right:6%; font-size:18px; z-index:2; opacity:.8; }
+  .hint { text-align:center; color:#fff; margin-top:26px; font-size:22px; text-shadow:0 1px 6px rgba(60,20,50,.5); }
+
+  /* letter */
+  .letter { background:var(--paper); border-radius:6px; padding:clamp(24px,6vw,44px) clamp(18px,5vw,40px) 24px; box-shadow:0 20px 50px rgba(20,10,40,.4); background-image:repeating-linear-gradient(transparent,transparent calc(var(--lh) - 1px),#f0d9cc var(--lh)); animation:buksan .9s ease both; position:relative; }
+  @keyframes buksan { from { opacity:0; transform:translateY(40px) scale(.94); } to { opacity:1; transform:none; } }
+  .greet { font-size:30px; font-weight:700; color:var(--wax); margin:0 0 6px; }
+  .text { font-size:var(--fs); line-height:var(--lh); min-height:calc(var(--lh) * 8); white-space:pre-wrap; margin:0; }
+  .text.q { min-height:0; font-size:calc(var(--fs) * 1.17); font-weight:700; color:var(--wax); line-height:calc(var(--lh) * 1.1); }
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; min-height:52px; }
+  .hearts { color:#e8c3d0; font-size:22px; letter-spacing:4px; }
+  .hearts b { color:var(--wax); font-weight:400; }
+  button.btn { border:0; font-family:inherit; font-size:24px; font-weight:700; padding:8px 24px; border-radius:30px; background:var(--wax); color:#fff; cursor:pointer; box-shadow:0 4px 12px rgba(194,24,91,.4); }
+  button.btn.soft { background:#eadbd3; color:#6a4a58; box-shadow:none; }
+  button:focus-visible { outline:3px solid #ffb3c9; outline-offset:2px; }
+  .row { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+  #pugos { text-align:center; color:var(--wax); font-size:22px; min-height:28px; margin-top:10px; }
+  #answer { display:none; text-align:center; font-size:calc(var(--fs) * 1.05); font-weight:500; color:var(--wax); line-height:calc(var(--lh) * 1.1); margin-top:4px; }
+  #answer p { margin:0 0 14px; }
+  #answer .last { font-size:calc(var(--fs) * 1.3); font-weight:700; }
+  .sign { text-align:right; font-size:24px; margin-top:6px; }
+  @media (min-width:900px) { :root { --fs:28px; } .wrap { max-width:600px; } .greet { font-size:36px; } button.btn { font-size:27px; padding:10px 30px; } .to { font-size:36px; } .from { font-size:22px; } .hint { font-size:26px; } .seal { width:70px; height:70px; font-size:34px; } }
+  @media (max-height:520px) { .text { min-height:0; } .hint { margin-top:12px; } }
+  @media (prefers-reduced-motion:reduce) { .env, .float, .stars span { animation:none; } }
+</style>
+</head>
+<body>
+
+<div class="sky on" id="s0"></div>
+<div class="sky" id="s1"></div>
+<div class="sky" id="s2"><div class="moon"></div><div class="stars" id="stars"></div></div>
+
+<div class="wrap">
+  <!-- Envelope -->
+  <div id="envBox">
+    <div class="env" id="env">
+      <div class="flap"></div>
+      <button class="seal" id="seal" aria-label="Ablihi ang sulat">♥</button>
+      <div class="to">Para kang Yams</div>
+      <div class="from">gikan kang Zhen</div>
+    </div>
+    <div class="hint" id="hint">Pindota ang kasing-kasing aron maablihan</div>
+  </div>
+
+  <!-- Letter -->
+  <div class="letter hide" id="letter">
+    <p class="greet" id="greet">Yams,</p>
+    <p class="text" id="text"></p>
+    <div id="qBox" class="hide">
+      <div class="row">
+        <button class="btn" id="yesBtn">Oo, Mosugot ko 💖</button>
+        <button class="btn soft" id="noBtn">Dili</button>
+      </div>
+      <div id="pugos"></div>
+      <div id="answer">
+        <p>Salamat yams, dako akong kalipay na gisugot ko nimo, apan kanunay mo na hinumdumon na nagsugod pata padayon sa imong pagka maayo ug sa imong pagka understanding, unta di ka pul-an nako.</p>
+        <p class="last">Ako naka ug ako imo na. 💖</p>
+        <p>Di pa man ta magkita karun, apan andam kong magpabiling lig-on hantud sa atuang puhon, mao ang tukmang panahon.</p>
+        <p>Matud pa sa Isaiah 60:22, “When the time is right, I the Lord will make it happen.”</p>
+      </div>
+    </div>
+    <div class="foot" id="foot">
+      <div class="hearts" id="hearts"><b>♥</b>♥♥</div>
+      <button class="btn" id="nextBtn">Sunod</button>
+    </div>
+    <div class="sign">- Zhen</div>
+  </div>
+</div>
+
+<script>
+  const stanzas = [
+`Kung sugton ko nimo,
+Dili gyud ko makaingon nga pangitaon pa nako akong kaugalingon.
+Kay wala pa lang nagkita,
+Kabalo na ko kung unsa ang akong mga kaluyahon, kalig-on.
+Ug labaw sa tanan,
+Kabalo na ko kung kinsa ang sulod sa akong dughan,
+Way lain kun di ikaw.`,
+`Ka swerte ba nako,
+Sa bahin nga nakaila tika.
+Sa bahin nga naa sa imoha,
+Ang akong tanan nga gipangandoy sa usa ka babaye nga para sa akoa.
+Ug dili ko gustong magmahay,
+Maong isulti na nako ni sa imoha, yams.
+Gusto tika.`,
+`Kung kabalo pa lamang ka,
+Nga kalisod matulog og sayo,
+Labon na kay gihunahuna tika.
+Ug kalisod momata og sayo,
+Kay bisan sa akong damgo, naa ka.
+Mura na lang ko ani og nangandoy,
+Nga unta ang damgo nako nga gisugot ko nimo, matinood na.`
+  ];
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const skies = [$('s0'), $('s1'), $('s2')];
+  let idx = 0, timer = null, typing = false, full = '';
+
+  // stars
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 90 + '%';
+    s.style.animationDelay = Math.random() * 3 + 's';
+    $('stars').appendChild(s);
+  }
+  function setSky(n) { skies.forEach((el, i) => el.classList.toggle('on', i === n)); }
+
+  function floatHeart(emoji) {
+    const h = document.createElement('div');
+    h.className = 'float';
+    h.textContent = emoji || ['💖','💕','💗','✨'][Math.floor(Math.random() * 4)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = (Math.random() * 18 + 16) + 'px';
+    h.style.animationDuration = (Math.random() * 3 + 5) + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 8500);
+  }
+  setInterval(floatHeart, 1800);
+
+  // open envelope
+  function openEnv() {
+    $('env').classList.add('open');
+    $('hint').classList.add('hide');
+    for (let i = 0; i < 8; i++) setTimeout(floatHeart, i * 100);
+    setTimeout(() => {
+      $('envBox').classList.add('hide');
+      $('letter').classList.remove('hide');
+      setSky(0);
+      writeStanza();
+    }, 900);
+  }
+  $('env').onclick = openEnv;
+
+  // typewriter
+  function typeText(txt, done) {
+    clearInterval(timer);
+    full = txt;
+    const el = $('text');
+    if (reduce) { el.textContent = txt; typing = false; done && done(); return; }
+    let i = 0; typing = true; el.textContent = '';
+    timer = setInterval(() => {
+      el.textContent = txt.slice(0, ++i);
+      if (i >= txt.length) { clearInterval(timer); typing = false; done && done(); }
+    }, 32);
+  }
+  function renderHearts() {
+    $('hearts').innerHTML = stanzas.map((_, i) => i <= idx ? '<b>♥</b>' : '♥').join('');
+  }
+  function writeStanza() {
+    renderHearts();
+    $('nextBtn').textContent = idx === stanzas.length - 1 ? 'Padayon' : 'Sunod';
+    setSky(idx);
+    typeText(stanzas[idx]);
+  }
+  $('nextBtn').onclick = () => {
+    if (typing) { clearInterval(timer); $('text').textContent = full; typing = false; return; }
+    if (idx < stanzas.length - 1) { idx++; writeStanza(); }
+    else showQuestion();
+  };
+  $('text').onclick = () => { if (typing) { clearInterval(timer); $('text').textContent = full; typing = false; } };
+
+  function showQuestion() {
+    $('foot').classList.add('hide');
+    $('greet').classList.add('hide');
+    $('text').classList.add('q');
+    typeText('Yams, utrohon tika og pangutana,\nMosugot ba ka nga ako naka, ug ako imo na?', () => $('qBox').classList.remove('hide'));
+  }
+
+  // question buttons
+  const mgaSulti = ["Ayaw lagi pindota, yams!","Dili gyud ka kadaog ani!","Pindota na lang ang Oo!","Ayaw na pagduha-duha!","Gusto tika, yams!","Oo na lang gud!","Kapoy na ka pindot sa Dili, Oo na!","Palangga tika, mao ng Oo na!"];
+  let ihap = 0;
+  const noBtn = $('noBtn');
+  function likay() {
+    ihap++;
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = Math.random() * 70 + 5 + 'vw';
+    noBtn.style.top = Math.random() * 70 + 5 + 'vh';
+    noBtn.style.zIndex = '99';
+    $('pugos').textContent = mgaSulti[ihap % mgaSulti.length];
+  }
+  noBtn.onclick = likay;
+  if (matchMedia('(hover:hover)').matches) noBtn.addEventListener('mouseenter', likay);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' && !$('letter').classList.contains('hide') && !$('foot').classList.contains('hide')) $('nextBtn').click();
+  });
+  noBtn.addEventListener('touchstart', e => { e.preventDefault(); likay(); }, { passive: false });
+
+  $('yesBtn').onclick = () => {
+    $('answer').style.display = 'block';
+    $('yesBtn').classList.add('hide');
+    noBtn.classList.add('hide');
+    $('text').classList.add('hide');
+    document.querySelector('#qBox .row').classList.add('hide');
+    $('pugos').classList.add('hide');
+    setSky(2);
+    for (let i = 0; i < 45; i++) setTimeout(() => floatHeart(), i * 90);
+  };
+</script>
+</body>
+</html>
