@@ -6,12 +6,12 @@
 <title>Pangutana - Para kang Yams</title>
 <meta name="claude:search" content="An interactive Cebuano love letter. A sealed envelope opens, the letter is handwritten line by line one stanza at a time while the sky changes from sunset to a starry night, and it ends with a yes-or-no question. Similar to a digital proposal letter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light; --wax:#c2185b; --paper:#fff8ef; --ink:#4a2c3a; --fs:clamp(20px,5.2vw,24px); --lh:calc(var(--fs) * 1.4); box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
+  :root { color-scheme: light; --wax:#c2185b; --paper:#fff8ef; --ink:#4a2c3a; --fs:clamp(19px,5vw,23px); --lh:calc(var(--fs) * 1.4); box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); }
   * { box-sizing:border-box; }
   html, body { min-height:100%; margin:0; }
-  body { font-family:Caveat,"Segoe Script","Bradley Hand",cursive; color:var(--ink); display:flex; min-height:100dvh; padding:18px; overflow-x:hidden; overflow-y:auto; }
+  body { font-family:"Dancing Script","Segoe Script","Brush Script MT",cursive; color:var(--ink); display:flex; min-height:100dvh; padding:18px; overflow-x:hidden; overflow-y:auto; }
   .sky { position:fixed; inset:0; opacity:0; transition:opacity 2.5s ease; z-index:0; }
   .sky.on { opacity:1; }
   #s0 { background:linear-gradient(180deg,#ffc9da,#fff1e6); }
@@ -34,14 +34,14 @@
   .env.open .flap { transform:rotateX(180deg); }
   .env.open { transform:translateY(60px) scale(.92); opacity:0; animation:none; }
   .seal { position:absolute; left:50%; top:52%; transform:translate(-50%,-50%); width:58px; height:58px; border-radius:50%; background:var(--wax); color:#fff; display:grid; place-items:center; font-size:28px; z-index:4; box-shadow:0 4px 10px rgba(0,0,0,.3); border:0; padding:0; cursor:pointer; }
-  .to { position:absolute; bottom:12%; left:0; right:0; text-align:center; font-size:30px; font-weight:700; z-index:2; }
+  .to { position:absolute; bottom:12%; left:0; right:0; text-align:center; font-family:"Great Vibes","Dancing Script",cursive; font-size:clamp(34px,10vw,42px); font-weight:400; color:#7a2a4a; z-index:2; }
   .from { position:absolute; bottom:4%; right:6%; font-size:18px; z-index:2; opacity:.8; }
   .hint { text-align:center; color:#fff; margin-top:26px; font-size:22px; text-shadow:0 1px 6px rgba(60,20,50,.5); }
 
   /* letter */
   .letter { background:var(--paper); border-radius:6px; padding:clamp(24px,6vw,44px) clamp(18px,5vw,40px) 24px; box-shadow:0 20px 50px rgba(20,10,40,.4); background-image:repeating-linear-gradient(transparent,transparent calc(var(--lh) - 1px),#f0d9cc var(--lh)); animation:buksan .9s ease both; position:relative; }
   @keyframes buksan { from { opacity:0; transform:translateY(40px) scale(.94); } to { opacity:1; transform:none; } }
-  .greet { font-size:30px; font-weight:700; color:var(--wax); margin:0 0 6px; }
+  .greet { font-family:"Great Vibes","Dancing Script",cursive; font-size:42px; font-weight:400; color:var(--wax); margin:0 0 6px; }
   .text { font-size:var(--fs); line-height:var(--lh); min-height:calc(var(--lh) * 8); white-space:pre-wrap; margin:0; }
   .text.q { min-height:0; font-size:calc(var(--fs) * 1.17); font-weight:700; color:var(--wax); line-height:calc(var(--lh) * 1.1); }
   .foot { display:flex; justify-content:space-between; align-items:center; margin-top:14px; min-height:52px; }
@@ -54,9 +54,9 @@
   #pugos { text-align:center; color:var(--wax); font-size:22px; min-height:28px; margin-top:10px; }
   #answer { display:none; text-align:center; font-size:calc(var(--fs) * 1.05); font-weight:500; color:var(--wax); line-height:calc(var(--lh) * 1.1); margin-top:4px; }
   #answer p { margin:0 0 14px; }
-  #answer .last { font-size:calc(var(--fs) * 1.3); font-weight:700; }
+  #answer .last { font-family:"Great Vibes","Dancing Script",cursive; font-size:calc(var(--fs) * 1.9); font-weight:400; line-height:1.3; }
   .sign { text-align:right; font-size:24px; margin-top:6px; }
-  @media (min-width:900px) { :root { --fs:28px; } .wrap { max-width:600px; } .greet { font-size:36px; } button.btn { font-size:27px; padding:10px 30px; } .to { font-size:36px; } .from { font-size:22px; } .hint { font-size:26px; } .seal { width:70px; height:70px; font-size:34px; } }
+  @media (min-width:900px) { :root { --fs:27px; } .wrap { max-width:600px; } .greet { font-size:54px; } button.btn { font-size:27px; padding:10px 30px; } .to { font-size:52px; } .from { font-size:22px; } .hint { font-size:26px; } .seal { width:70px; height:70px; font-size:34px; } }
   @media (max-height:520px) { .text { min-height:0; } .hint { margin-top:12px; } }
   @media (prefers-reduced-motion:reduce) { .env, .float, .stars span { animation:none; } }
 </style>
